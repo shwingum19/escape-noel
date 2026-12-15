@@ -2,6 +2,7 @@
    VARIABLES — Palette pixel art cosy de Noël
 ============================================================ */
 :root {
+  color-scheme: dark;        /* empêche le mode nuit Samsung/Chrome de transformer les couleurs */
   --bg-top:      #131020;   /* ciel nocturne indigo-sombre */
   --bg-mid:      #1f1408;   /* mi-hauteur brun-nuit */
   --bg-bot:      #2a1a08;   /* sol enneigé brun chaud */
