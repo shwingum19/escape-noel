@@ -13,27 +13,36 @@
       text-align: center;
     }
     h1 { color: #d89830; font-size: 20px; margin-bottom: 24px; }
+    h2 { font-size: 14px; margin: 20px 0 6px; }
     .btn {
       display: block;
       width: 100%; max-width: 320px;
-      margin: 10px auto;
+      margin: 8px auto;
       padding: 12px 20px;
       background: #5A3A28;
       border: 3px solid #3c1c08;
       color: #f0dca8;
       font-family: monospace;
-      font-size: 15px;
+      font-size: 14px;
       cursor: pointer;
       text-align: center;
       text-decoration: none;
     }
     .btn:hover { background: #7a3c14; }
-    .btn-danger { border-color: #c03828; }
-    .btn-green  { background: #2a5020; border-color: #4a9040; }
-    .btn-green:hover { background: #3a7030; }
+    .btn-danger { border-color: #c03828; background: #3c1010; }
+    .btn-danger:hover { background: #5c1818; }
+    .btn-green  { background: #1a4018; border-color: #3a7030; }
+    .btn-green:hover { background: #2a6028; }
+    #fbStatus {
+      font-size: 12px;
+      color: #888;
+      margin-bottom: 16px;
+    }
+    #fbStatus.ok  { color: #60b040; }
+    #fbStatus.err { color: #c04040; }
     #log {
       margin-top: 24px;
-      font-size: 13px;
+      font-size: 12px;
       color: #b89060;
       line-height: 1.8;
       max-width: 400px;
@@ -46,103 +55,130 @@
 </head>
 <body>
   <h1>🔧 Reset — Escape Game Noël</h1>
+  <div id="fbStatus">Connexion Firebase…</div>
 
-  <h2 style="color:#e8c040;font-size:15px;margin:0 0 6px;">🧪 Test complet (outils déverrouillés, non résolus)</h2>
+  <h2 style="color:#e8c040;">🧪 Test complet (outils déverrouillés, non résolus)</h2>
   <button class="btn btn-green" onclick="setupTest(1)">🧪 Test complet — Équipe 1</button>
   <button class="btn btn-green" onclick="setupTest(2)">🧪 Test complet — Équipe 2</button>
   <button class="btn btn-green" onclick="setupTest(3)">🧪 Test complet — Équipe 3</button>
 
-  <h2 style="color:#b89060;font-size:15px;margin:16px 0 6px;">↩ Remise à zéro</h2>
+  <h2 style="color:#b89060;">↩ Remise à zéro (Firebase + localStorage)</h2>
   <button class="btn btn-danger" onclick="resetAll()">🗑️ Tout effacer (toutes équipes)</button>
   <button class="btn" onclick="resetTeam(1)">↩ Reset Équipe 1 seulement</button>
   <button class="btn" onclick="resetTeam(2)">↩ Reset Équipe 2 seulement</button>
   <button class="btn" onclick="resetTeam(3)">↩ Reset Équipe 3 seulement</button>
 
-  <h2 style="color:#b89060;font-size:15px;margin:16px 0 6px;">▶ Ouvrir le jeu</h2>
+  <h2 style="color:#b89060;">▶ Ouvrir le jeu</h2>
   <a class="btn" href="index.html?equipe=1">▶ Ouvrir jeu équipe 1</a>
   <a class="btn" href="index.html?equipe=2">▶ Ouvrir jeu équipe 2</a>
   <a class="btn" href="index.html?equipe=3">▶ Ouvrir jeu équipe 3</a>
 
   <div id="log"></div>
 
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
   <script>
-    /* Scan dynamique : efface tout ce qui commence par esc_noel_ */
-    function getKeysForTeam(id) {
-      const suffix = '_' + id;
-      const keys = [];
-      for (let i = 0; i < localStorage.length; i++) {
-        const k = localStorage.key(i);
-        if (k && k.startsWith('esc_noel_') && k.endsWith(suffix)) keys.push(k);
-      }
-      return keys;
-    }
-    function getGlobalKeys() {
-      const keys = [];
-      for (let i = 0; i < localStorage.length; i++) {
-        const k = localStorage.key(i);
-        if (k && k.startsWith('esc_noel_') && !/_\d+$/.test(k)) keys.push(k);
-      }
-      return keys;
-    }
+    const FIREBASE_CONFIG = {
+      apiKey:            "AIzaSyABJl-EEifHMsSGFgeZsTeOQODCMsTwJg8",
+      authDomain:        "escape-noel-9a1f2.firebaseapp.com",
+      databaseURL:       "https://escape-noel-9a1f2-default-rtdb.europe-west1.firebasedatabase.app",
+      projectId:         "escape-noel-9a1f2",
+      storageBucket:     "escape-noel-9a1f2.firebasestorage.app",
+      messagingSenderId: "823676826534",
+      appId:             "1:823676826534:web:c0f19c18e4db15c5bc7f3a",
+    };
 
-    const UNLOCK_KEYS = id => [
-      'esc_noel_unlock_radio_'     + id,
-      'esc_noel_unlock_recettes_'  + id,
-      'esc_noel_unlock_carillon_'  + id,
-      'esc_noel_unlock_bougie_'    + id,
-      'esc_noel_unlock_foret_'     + id,
-      'esc_noel_unlock_traducteur_' + id,
-      'esc_noel_unlock_carnet_'    + id,
+    /* Clés Firebase à créer pour le mode test (tous outils débloqués) */
+    const TEST_KEYS = [
+      'guirlande_done', 'radio', 'recettes',
+      'carillon', 'bougie', 'foret', 'traducteur', 'carnet',
     ];
+
+    let db = null;
+
+    try {
+      if (!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
+      db = firebase.database();
+      document.getElementById('fbStatus').textContent = '✅ Firebase connecté';
+      document.getElementById('fbStatus').className = 'ok';
+    } catch (e) {
+      document.getElementById('fbStatus').textContent = '❌ Firebase non disponible : ' + e.message;
+      document.getElementById('fbStatus').className = 'err';
+    }
 
     function log(msg) {
       document.getElementById('log').textContent += msg + '\n';
     }
 
-    const UNLOCK_KEYS = id => [
-      'esc_noel_unlock_radio_'     + id,
-      'esc_noel_unlock_recettes_'  + id,
-      'esc_noel_unlock_carillon_'  + id,
-      'esc_noel_unlock_bougie_'    + id,
-      'esc_noel_unlock_foret_'       + id,
-      'esc_noel_unlock_traducteur_' + id,
-      'esc_noel_unlock_carnet_'     + id,
-    ];
-
-    function setupTest(id) {
-      document.getElementById('log').textContent = '';
-      /* 1. Reset complet de l'équipe */
-      KEYS(id).forEach(k => localStorage.removeItem(k));
-      /* 2. Déverrouiller tous les outils */
-      UNLOCK_KEYS(id).forEach(k => {
-        localStorage.setItem(k, '1');
-        log('🔓 Déverrouillé : ' + k);
-      });
-      log('— Équipe ' + id + ' prête pour test. Ouverture…');
-      setTimeout(() => { window.location.href = 'index.html?equipe=' + id; }, 600);
+    /* ── localStorage ── */
+    function clearLocalStorageTeam(id) {
+      const suffix = '_' + id;
+      const toRemove = [];
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (k && k.startsWith('esc_noel_') && k.endsWith(suffix)) toRemove.push(k);
+      }
+      toRemove.forEach(k => { localStorage.removeItem(k); log('  localStorage ✅ ' + k); });
     }
 
-    function resetTeam(id) {
-      document.getElementById('log').textContent = '';
-      const keys = getKeysForTeam(id);
-      if (keys.length === 0) { log('— Équipe ' + id + ' : déjà vide.'); return; }
-      keys.forEach(k => { localStorage.removeItem(k); log('✅ Supprimé : ' + k); });
-      log('— Équipe ' + id + ' réinitialisée (' + keys.length + ' clés effacées).');
+    function clearLocalStorageAll() {
+      const toRemove = [];
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (k && k.startsWith('esc_noel_')) toRemove.push(k);
+      }
+      toRemove.forEach(k => { localStorage.removeItem(k); log('  localStorage ✅ ' + k); });
     }
 
-    function resetAll() {
-      document.getElementById('log').textContent = '';
-      let total = 0;
-      [1, 2, 3].forEach(id => {
-        getKeysForTeam(id).forEach(k => { localStorage.removeItem(k); log('✅ ' + k); total++; });
-      });
-      getGlobalKeys().forEach(k => { localStorage.removeItem(k); log('✅ ' + k); total++; });
-      log('— Tout réinitialisé (' + total + ' clés effacées).');
+    /* ── Firebase ── */
+    async function fbClearTeam(id) {
+      if (!db) { log('  ⚠️ Firebase non disponible'); return; }
+      await db.ref('progress/' + id).remove();
+      log('  Firebase ✅ progress/' + id + ' effacé');
+      await db.ref('carnet/' + id).remove();
+      log('  Firebase ✅ carnet/' + id + ' effacé');
     }
 
-    /* Afficher l'état actuel au chargement */
-    window.onload = () => {
-      log('État actuel localStorage :');
+    async function fbSetupTestKeys(id) {
+      if (!db) { log('  ⚠️ Firebase non disponible'); return; }
+      for (const k of TEST_KEYS) {
+        await db.ref('progress/' + id + '/' + k).set(true);
+        log('  Firebase 🔓 ' + k);
+      }
+    }
+
+    /* ── Actions ── */
+    async function setupTest(id) {
+      document.getElementById('log').textContent = '';
+      log('🧪 Test équipe ' + id + '…');
+      clearLocalStorageTeam(id);
+      await fbClearTeam(id);
+      await fbSetupTestKeys(id);
+      log('— Équipe ' + id + ' prête. Ouverture…');
+      setTimeout(() => { window.location.href = 'index.html?equipe=' + id; }, 800);
+    }
+
+    async function resetTeam(id) {
+      document.getElementById('log').textContent = '';
+      log('↩ Reset équipe ' + id + '…');
+      clearLocalStorageTeam(id);
+      await fbClearTeam(id);
+      log('— Équipe ' + id + ' réinitialisée ✓');
+    }
+
+    async function resetAll() {
+      document.getElementById('log').textContent = '';
+      log('🗑️ Reset toutes équipes…');
+      clearLocalStorageAll();
+      for (const id of [1, 2, 3]) {
+        await fbClearTeam(id);
+      }
+      log('— Tout réinitialisé ✓');
+    }
+
+    /* ── Affichage état au chargement ── */
+    window.onload = async () => {
+      log('État localStorage :');
       let found = false;
       for (let i = 0; i < localStorage.length; i++) {
         const k = localStorage.key(i);
@@ -151,7 +187,20 @@
           found = true;
         }
       }
-      if (!found) log('  (vide — tout est réinitialisé ✓)');
+      if (!found) log('  (vide ✓)');
+
+      if (db) {
+        log('\nÉtat Firebase :');
+        for (const id of [1, 2, 3]) {
+          const snap = await db.ref('progress/' + id).get();
+          if (snap.exists()) {
+            const keys = Object.keys(snap.val());
+            log('  Équipe ' + id + ' : ' + keys.join(', '));
+          } else {
+            log('  Équipe ' + id + ' : (vide ✓)');
+          }
+        }
+      }
     };
   </script>
 </body>
