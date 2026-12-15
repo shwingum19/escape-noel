@@ -3817,6 +3817,7 @@ function _buildForetSvgStr() {
    TRADUCTEUR ELFIQUE
 ============================================================ */
 const tradState = { initialized: false, hintInterval: null };
+let _tradMapSaveTimer = null;
 
 function handleNainTag() {
   const cfg = CONFIG.traducteur;
@@ -3833,7 +3834,20 @@ function handleNainTag() {
 function openTraducteur() {
   showScreen('screen-traducteur');
   _initTraducteur();
-  _renderTradState();
+  /* Synchronise la map depuis Firebase avant le rendu :
+     si Firebase n'a pas de map (après reset), la localStorage est effacée */
+  if (fbState.db && state.teamId && !state.testMode) {
+    fbState.db.ref('progress/' + state.teamId + '/traducteur_map').get().then(snap => {
+      if (snap.exists()) {
+        try { localStorage.setItem('esc_noel_traducteur_map_' + state.teamId, snap.val()); } catch(_) {}
+      } else {
+        try { localStorage.removeItem('esc_noel_traducteur_map_' + state.teamId); } catch(_) {}
+      }
+      _renderTradState();
+    }).catch(() => { _renderTradState(); });
+  } else {
+    _renderTradState();
+  }
 }
 
 function _initTraducteur() {
@@ -3991,7 +4005,15 @@ function _loadTradMap() {
 }
 
 function _saveTradMap(map) {
-  localStorage.setItem('esc_noel_traducteur_map_' + state.teamId, JSON.stringify(map));
+  const json = JSON.stringify(map);
+  localStorage.setItem('esc_noel_traducteur_map_' + state.teamId, json);
+  /* Sauvegarde Firebase différée (600 ms) pour éviter trop d'écritures */
+  clearTimeout(_tradMapSaveTimer);
+  _tradMapSaveTimer = setTimeout(() => {
+    if (fbState.db && state.teamId && !state.testMode) {
+      fbState.db.ref('progress/' + state.teamId + '/traducteur_map').set(json).catch(() => {});
+    }
+  }, 600);
 }
 
 function _checkTradAnswer() {
