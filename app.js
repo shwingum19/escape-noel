@@ -2638,7 +2638,15 @@ function openRecettes() {
 
   try {
     const p = parseInt(localStorage.getItem('esc_noel_recettes_progress_' + teamId) || '0', 10);
-    recettesState.progress = isNaN(p) ? 0 : Math.max(0, p);
+    const pSafe = isNaN(p) ? 0 : Math.max(0, p);
+    /* Si Firebase ne confirme pas que c'est résolu, une progression = max est périmée */
+    if (!allSolved && pSafe >= pz.questions.length) {
+      recettesState.progress = 0;
+      try { localStorage.removeItem('esc_noel_recettes_progress_' + teamId); } catch(_) {}
+      try { localStorage.removeItem('esc_noel_recettes_order_'    + teamId); } catch(_) {}
+    } else {
+      recettesState.progress = pSafe;
+    }
   } catch (_) { recettesState.progress = 0; }
 
   if (allSolved || recettesState.progress >= pz.questions.length) {
