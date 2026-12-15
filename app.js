@@ -1139,6 +1139,7 @@ function openPlan() {
 
 function returnToMenu() {
   showScreen('screen-menu');
+  buildMenu(false);
 }
 
 function adjustZoom(delta) {
