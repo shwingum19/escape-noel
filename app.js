@@ -333,8 +333,14 @@ const CONFIG = {
     unlock:     'foret',
     answer:     27,
     cooldownMs: 30000,
+    /* Consigne par équipe — même réponse (27) mais couleur différente */
+    consigneByTeam: {
+      1: 'Les elfes cultivent des champignons magiques dans leur mini-forêt.\nMais ils ont oublié de les compter !\n\nCombien de champignons verts poussent dans la mini-forêt des elfes ?\nObservez bien… mais n\'ouvrez surtout pas la forêt !',
+      2: 'Les elfes cultivent des champignons magiques dans leur mini-forêt.\nMais ils ont oublié de les compter !\n\nCombien de champignons jaunes poussent dans la mini-forêt des elfes ?\nObservez bien… mais n\'ouvrez surtout pas la forêt !',
+      3: 'Les elfes cultivent des champignons magiques dans leur mini-forêt.\nMais ils ont oublié de les compter !\n\nCombien de champignons rouges poussent dans la mini-forêt des elfes ?\nObservez bien… mais n\'ouvrez surtout pas la forêt !',
+    },
     texts: {
-      consigne: 'Les elfes cultivent des champignons magiques dans leur mini-forêt.\nMais ils ont oublié de les compter !\n\nCombien de champignons rouges poussent dans la mini-forêt des elfes ?\nObservez bien… mais n\'ouvrez surtout pas la forêt !',
+      consigne: 'Les elfes cultivent des champignons magiques dans leur mini-forêt.\nMais ils ont oublié de les compter !\n\nCombien de champignons poussent dans la mini-forêt des elfes ?\nObservez bien… mais n\'ouvrez surtout pas la forêt !',
       wrong:    'Ce n\'est pas le bon compte…\nLes champignons se cachent bien !\nRecomptez tranquillement.',
       cooldown: 'Les elfes recomptent aussi…',
       success:  '🍄 Bonne réponse !\nLes elfes crient de joie — tous les champignons magiques ont été comptés !',
@@ -3546,7 +3552,10 @@ function _renderForetState() {
   const teamId = state.teamId;
   const solved  = fbState.progress['done_foret'] === true;
   const consigneEl = $('foret-consigne');
-  if (consigneEl) consigneEl.textContent = CONFIG.foret.texts.consigne;
+  if (consigneEl) {
+    const cfg = CONFIG.foret;
+    consigneEl.textContent = cfg.consigneByTeam?.[state.teamId] ?? cfg.texts.consigne;
+  }
 
   if (solved) {
     _showForetSolved(false);
