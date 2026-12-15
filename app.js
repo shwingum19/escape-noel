@@ -2322,7 +2322,8 @@ function initFirebase(onReady) {
         _fbProgressInitialized = true;
         fbState.progress = snap.val() || {};
         _callReady();
-        if (!state.testMode) {
+        /* En mode tag (?tag=…), handleTagScan gère la navigation — on ne surcharge pas */
+        if (!state.testMode && !onReady) {
           if (firstLoad && fbState.progress['game_won'] === true) {
             /* Reprise après victoire (chargement initial) */
             showScreen('screen-menu');
