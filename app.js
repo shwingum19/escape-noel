@@ -171,10 +171,10 @@ const CONFIG = {
       },
       {
         id:     'carillon',
-        label:  'Carillon',
+        label:  'Piano des Elfes',
         unlock: 'carillon',
         action: 'openCarillon',
-        icon: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" shape-rendering="crispEdges"><rect x="10" y="2" width="4" height="2" fill="#D4A840"/><rect x="9" y="4" width="6" height="2" fill="#D4A840"/><rect x="7" y="6" width="10" height="2" fill="#D4A840"/><rect x="5" y="8" width="14" height="2" fill="#E8C040"/><rect x="4" y="10" width="16" height="6" fill="#D4A840"/><rect x="3" y="10" width="2" height="6" fill="#C49030"/><rect x="19" y="10" width="2" height="6" fill="#C49030"/><rect x="3" y="16" width="18" height="2" fill="#8B6914"/><rect x="10" y="18" width="4" height="2" fill="#D4A840"/><rect x="11" y="20" width="2" height="2" fill="#8B6914"/><rect x="1" y="4" width="1" height="4" fill="#E8B04B"/><rect x="2" y="4" width="2" height="1" fill="#E8B04B"/><rect x="2" y="7" width="1" height="1" fill="#E8B04B"/><rect x="20" y="3" width="1" height="4" fill="#E8B04B"/><rect x="21" y="3" width="2" height="1" fill="#E8B04B"/><rect x="21" y="6" width="1" height="1" fill="#E8B04B"/></svg>',
+        icon: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" shape-rendering="crispEdges"><rect x="1" y="2" width="22" height="20" fill="#1A1A1A"/><rect x="2" y="3" width="20" height="8" fill="#222222"/><rect x="3" y="4" width="4" height="4" fill="#C44040"/><rect x="9" y="5" width="3" height="3" fill="#2E2E2E"/><rect x="14" y="5" width="3" height="3" fill="#2E2E2E"/><rect x="2" y="12" width="20" height="8" fill="#101010"/><rect x="2" y="13" width="20" height="6" fill="#C8C8C8"/><rect x="2" y="13" width="3" height="6" fill="#EBEBEB"/><rect x="6" y="13" width="3" height="6" fill="#EBEBEB"/><rect x="10" y="13" width="3" height="6" fill="#EBEBEB"/><rect x="14" y="13" width="3" height="6" fill="#EBEBEB"/><rect x="18" y="13" width="4" height="6" fill="#EBEBEB"/><rect x="5" y="13" width="1" height="6" fill="#808080"/><rect x="9" y="13" width="1" height="6" fill="#808080"/><rect x="13" y="13" width="1" height="6" fill="#808080"/><rect x="17" y="13" width="1" height="6" fill="#808080"/><rect x="4" y="13" width="2" height="3" fill="#1C1C1C"/><rect x="8" y="13" width="2" height="3" fill="#1C1C1C"/><rect x="16" y="13" width="2" height="3" fill="#1C1C1C"/><rect x="1" y="20" width="22" height="2" fill="#C44040"/></svg>',
       },
       {
         id:     'bougie',
@@ -267,10 +267,10 @@ const CONFIG = {
       icon: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" shape-rendering="crispEdges"><rect x="22" y="2" width="4" height="2" fill="#C82010"/><rect x="20" y="4" width="8" height="2" fill="#C82010"/><rect x="18" y="6" width="12" height="2" fill="#C82010"/><rect x="16" y="8" width="16" height="2" fill="#C82010"/><rect x="14" y="10" width="20" height="2" fill="#C82010"/><rect x="13" y="12" width="22" height="2" fill="#C82010"/><rect x="12" y="14" width="24" height="4" fill="#A81008"/><rect x="10" y="18" width="28" height="4" fill="#E8E0D0"/><rect x="14" y="22" width="20" height="8" fill="#E8C090"/><rect x="16" y="24" width="2" height="2" fill="#2A1810"/><rect x="30" y="24" width="2" height="2" fill="#2A1810"/><rect x="14" y="28" width="3" height="2" fill="#D88080"/><rect x="31" y="28" width="3" height="2" fill="#D88080"/><rect x="23" y="27" width="2" height="2" fill="#D09070"/><rect x="10" y="28" width="6" height="6" fill="#E8E0D0"/><rect x="32" y="28" width="6" height="6" fill="#E8E0D0"/><rect x="10" y="34" width="28" height="6" fill="#E8E0D0"/><rect x="18" y="28" width="12" height="4" fill="#E8C090"/><rect x="20" y="29" width="8" height="2" fill="#D0C8B0"/><rect x="8" y="40" width="32" height="8" fill="#2A6820"/><rect x="8" y="40" width="32" height="2" fill="#3A8830"/><rect x="8" y="44" width="32" height="2" fill="#D4A840"/><rect x="22" y="44" width="4" height="2" fill="#A87820"/></svg>',
     },
     'chambre-abel': {
-      name:    'une boîte à musique !',
-      message: 'Objet détecté : une boîte à musique !',
+      name:    'un piano !',
+      message: 'Objet détecté : un piano !',
       tool:    'carillon',
-      icon:    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" shape-rendering="crispEdges"><rect x="5" y="43" width="38" height="4" fill="rgba(0,0,0,0.2)"/><rect x="4" y="28" width="40" height="14" fill="#5A3A28"/><rect x="5" y="29" width="38" height="12" fill="#7A4A28"/><rect x="6" y="30" width="36" height="10" fill="#D4A840"/><rect x="6" y="34" width="36" height="2" fill="#C49030"/><rect x="4" y="12" width="40" height="16" fill="#5A3A28"/><rect x="5" y="13" width="38" height="14" fill="#7A4A28"/><rect x="6" y="14" width="36" height="12" fill="#D4A840"/><rect x="10" y="16" width="28" height="8" fill="#C4504A"/><rect x="10" y="16" width="28" height="2" fill="#D46A5E"/><rect x="10" y="22" width="28" height="2" fill="#A83828"/><rect x="12" y="17" width="2" height="4" fill="#D4A840"/><rect x="16" y="18" width="2" height="3" fill="#D4A840"/><rect x="20" y="17" width="2" height="4" fill="#D4A840"/><rect x="24" y="18" width="2" height="3" fill="#D4A840"/><rect x="28" y="17" width="2" height="4" fill="#D4A840"/><rect x="32" y="18" width="2" height="3" fill="#D4A840"/><rect x="4" y="27" width="40" height="2" fill="#3A1808"/><rect x="44" y="33" width="4" height="2" fill="#7A4A28"/><rect x="45" y="30" width="2" height="8" fill="#D4A840"/><rect x="14" y="4" width="2" height="6" fill="#E8B04B"/><rect x="16" y="4" width="4" height="2" fill="#E8B04B"/><rect x="16" y="8" width="2" height="2" fill="#E8B04B"/><rect x="26" y="2" width="2" height="6" fill="#E8B04B"/><rect x="28" y="2" width="4" height="2" fill="#E8B04B"/><rect x="28" y="6" width="2" height="2" fill="#E8B04B"/></svg>',
+      icon:    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" shape-rendering="crispEdges"><rect x="2" y="6" width="44" height="38" fill="#181818"/><rect x="4" y="8" width="40" height="14" fill="#222222"/><rect x="6" y="10" width="8" height="8" fill="#C44040"/><rect x="7" y="11" width="6" height="6" fill="#D45050"/><rect x="18" y="10" width="6" height="5" fill="#2E2E2E"/><rect x="19" y="11" width="4" height="3" fill="#383838"/><rect x="26" y="10" width="6" height="5" fill="#2E2E2E"/><rect x="27" y="11" width="4" height="3" fill="#383838"/><rect x="18" y="17" width="6" height="5" fill="#2E2E2E"/><rect x="19" y="18" width="4" height="3" fill="#383838"/><rect x="26" y="17" width="6" height="5" fill="#2E2E2E"/><rect x="27" y="18" width="4" height="3" fill="#383838"/><rect x="36" y="10" width="4" height="4" fill="#303030"/><rect x="37" y="11" width="2" height="2" fill="#484848"/><rect x="36" y="16" width="4" height="4" fill="#303030"/><rect x="37" y="17" width="2" height="2" fill="#484848"/><rect x="2" y="24" width="44" height="16" fill="#101010"/><rect x="4" y="25" width="40" height="12" fill="#C0C0C0"/><rect x="4" y="25" width="5" height="12" fill="#E8E8E8"/><rect x="10" y="25" width="5" height="12" fill="#E8E8E8"/><rect x="16" y="25" width="5" height="12" fill="#E8E8E8"/><rect x="22" y="25" width="5" height="12" fill="#E8E8E8"/><rect x="28" y="25" width="5" height="12" fill="#E8E8E8"/><rect x="34" y="25" width="5" height="12" fill="#E8E8E8"/><rect x="40" y="25" width="4" height="12" fill="#E8E8E8"/><rect x="9" y="25" width="1" height="12" fill="#808080"/><rect x="15" y="25" width="1" height="12" fill="#808080"/><rect x="21" y="25" width="1" height="12" fill="#808080"/><rect x="27" y="25" width="1" height="12" fill="#808080"/><rect x="33" y="25" width="1" height="12" fill="#808080"/><rect x="39" y="25" width="1" height="12" fill="#808080"/><rect x="7" y="25" width="4" height="7" fill="#1C1C1C"/><rect x="13" y="25" width="4" height="7" fill="#1C1C1C"/><rect x="25" y="25" width="4" height="7" fill="#1C1C1C"/><rect x="31" y="25" width="4" height="7" fill="#1C1C1C"/><rect x="37" y="25" width="4" height="7" fill="#1C1C1C"/><rect x="4" y="36" width="40" height="2" fill="#D0D0D0"/><rect x="2" y="40" width="44" height="4" fill="#C44040"/></svg>',
     },
     'chambre-noah': {
       name:    'un champignon !',
@@ -280,23 +280,23 @@ const CONFIG = {
     },
   },
 
-  /* ── Carillon des elfes ── */
+  /* ── Piano des Elfes ── */
   carillon: {
-    unlockName: 'Carillon des elfes',
+    unlockName: 'Piano des Elfes',
     unlock:     'carillon',
     melody:     ['G5', 'E5', 'G5', 'A5', 'G5', 'E5', 'D5', 'E5', 'D5', 'C5'],
     noteFreqs:  { C5: 523.25, D5: 587.33, E5: 659.25, G5: 783.99, A5: 880.00 },
     noteColors: { C5: '#E05050', D5: '#D88040', E5: '#D4A830', G5: '#509050', A5: '#4878C0' },
     noteNames:  { C5: 'Do', D5: 'Ré', E5: 'Mi', G5: 'Sol', A5: 'La' },
     tempoMs:    620,
-    highlightBells: true,   // illumine la clochette correspondante pendant l'écoute
+    highlightBells: true,   // illumine la touche correspondante pendant l'écoute
     carnetEntry: {
-      icon:  '🎵',
-      title: 'Mélodie du Carillon des Elfes',
-      text:  'Les elfes gardaient jalousement leur mélodie secrète…\nMais vous avez su l\'entendre et la rejouer ! Le secret du carillon est désormais entre vos mains.',
+      icon:  '🎹',
+      title: 'Mélodie du Piano des Elfes',
+      text:  'Les elfes gardaient jalousement leur mélodie secrète…\nMais vous avez su l\'entendre et la rejouer sur le piano ! La musique des elfes résonne encore dans vos oreilles.',
     },
     voucherCode: 'NOTE-4',
-    rewardMsg:   'La boîte à musique a retrouvé sa mélodie ! Quand la dernière note s\'est envolée, une pièce de puzzle est tombée du couvercle. Chaque pièce a sa place, comme chaque note dans une chanson… Allez l\'échanger au Comptoir des Elfes !',
+    rewardMsg:   'Le piano des elfes a retrouvé sa mélodie ! Quand la dernière note s\'est envolée, une pièce de puzzle est tombée du clavier. Chaque pièce a sa place, comme chaque note dans une chanson… Allez l\'échanger au Comptoir des Elfes !',
   },
 
   /* ── Bougie des Elfes ── */
