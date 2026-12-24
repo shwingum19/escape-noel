@@ -1488,10 +1488,9 @@ function handlePuzzleTag(puzzleId) {
 
 function handleRadioTag() {
   if (isToolUnlocked('radio')) {
-    /* Déjà débloqué → aller directement à la radio */
-    showScreen('screen-menu');
+    /* Déjà débloqué → radio directe, sans fondu depuis le menu */
     buildMenu(false);
-    setTimeout(openRadio, 80);
+    openRadio();
   } else {
     /* Première fois → animation de déblocage */
     unlockTool('radio');

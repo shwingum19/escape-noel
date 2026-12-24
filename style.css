@@ -1209,6 +1209,7 @@ html, body {
    SCREEN 7 — RADIO
 ============================================================ */
 #screen-radio {
+  background: linear-gradient(180deg, var(--bg-top), var(--bg-mid) 55%, var(--bg-bot));
   justify-content: flex-start;
   align-items: stretch;
   padding: max(52px, env(safe-area-inset-top, 52px)) 0 0;
