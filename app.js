@@ -243,10 +243,10 @@ const CONFIG = {
   /* ── Objets détectables sur le plan (communs à toutes les équipes) ── */
   planObjects: {
     'garage': {
-      name:    'une vieille radio !',
-      message: 'Objet détecté : une vieille radio !',
+      name:    'une cassette radio !',
+      message: 'Objet détecté : une cassette radio !',
       tool:    'radio',
-      icon:    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" shape-rendering="crispEdges"><rect x="4" y="22" width="40" height="22" fill="#5A3A28"/><rect x="6" y="24" width="36" height="18" fill="#8B6914"/><rect x="8" y="26" width="14" height="14" fill="#1a0d04"/><rect x="8" y="26" width="14" height="4" fill="#2a1d0a"/><rect x="10" y="30" width="10" height="8" fill="#9CC6D0"/><rect x="10" y="30" width="10" height="3" fill="#C0E0E8"/><rect x="26" y="27" width="12" height="10" fill="#C4504A"/><rect x="26" y="27" width="12" height="3" fill="#D46A5E"/><rect x="26" y="39" width="6" height="4" fill="#3A2010"/><rect x="34" y="39" width="6" height="4" fill="#3A2010"/><rect x="40" y="28" width="2" height="6" fill="#E8B04B"/><rect x="22" y="2" width="4" height="22" fill="#5A3A28"/><rect x="16" y="6" width="8" height="4" fill="#8B6914"/><rect x="12" y="12" width="16" height="4" fill="#8B6914"/></svg>',
+      icon:    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" shape-rendering="crispEdges"><rect x="5" y="13" width="42" height="28" fill="rgba(0,0,0,0.25)"/><rect x="3" y="10" width="42" height="28" fill="#E8E4DC"/><rect x="5" y="12" width="38" height="19" fill="#F8F6F0"/><rect x="7" y="14" width="34" height="6" fill="#C4504A"/><rect x="9" y="16" width="30" height="2" fill="#F8F6F0"/><rect x="9" y="21" width="30" height="9" fill="#3A2A20"/><rect x="12" y="22" width="7" height="7" fill="#F8F6F0"/><rect x="14" y="24" width="3" height="3" fill="#181818"/><rect x="29" y="22" width="7" height="7" fill="#F8F6F0"/><rect x="31" y="24" width="3" height="3" fill="#181818"/><rect x="21" y="23" width="6" height="5" fill="#8B6914"/><rect x="12" y="32" width="24" height="6" fill="#D0CCC0"/><rect x="15" y="34" width="3" height="3" fill="#3A2A20"/><rect x="21" y="34" width="2" height="2" fill="#3A2A20"/><rect x="25" y="34" width="2" height="2" fill="#3A2A20"/><rect x="30" y="34" width="3" height="3" fill="#3A2A20"/></svg>',
     },
     'cuisine': {
       name:    'un livre de cuisine !',
@@ -2328,6 +2328,7 @@ function initFirebase(onReady) {
         const firstLoad = !_fbProgressInitialized;
         _fbProgressInitialized = true;
         fbState.progress = snap.val() || {};
+        _updateMissionBanner();
         _callReady();
         /* En mode tag (?tag=…), handleTagScan gère la navigation — on ne surcharge pas */
         if (!state.testMode && !onReady) {
@@ -2515,11 +2516,27 @@ function _removeMissionFromStorage() {
   try { localStorage.removeItem('esc_noel_mission_' + state.teamId); } catch (_) {}
 }
 
+/* Nom de l'objet tant que son tag n'est pas scanné (outil encore verrouillé) */
+function _searchedObjectName() {
+  const m = fbState.mission;
+  if (!m || isToolUnlocked(m.tool)) return '';
+  return CONFIG.planObjects?.[m.roomId]?.name.replace(/\s*!$/, '') || '';
+}
+
 function _updateMissionBanner() {
+  const objName = _searchedObjectName();
+
+  const search = $('menuSearchBanner');
+  if (search) {
+    search.classList.toggle('hidden', !objName);
+    $('menuSearchText').textContent = objName ? `${objName} (${fbState.mission.roomDisplayName})` : '';
+  }
+
   const banner = $('missionBanner');
   if (!banner) return;
   if (fbState.mission) {
-    $('missionBannerText').textContent = fbState.mission.roomDisplayName;
+    const room = fbState.mission.roomDisplayName;
+    $('missionBannerText').textContent = objName ? `${room}, trouvez ${objName}` : room;
     banner.classList.remove('hidden');
   } else {
     banner.classList.add('hidden');

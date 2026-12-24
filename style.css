@@ -2761,6 +2761,17 @@ html, body {
   font-family: monospace;
 }
 
+/* Rappel de l'objet recherché (menu) */
+.menu-search-banner {
+  background: #2A5020;
+  border: 2px solid #4A9040;
+  color: #d8f0c8;
+  font-size: 15px;
+  text-align: center;
+  padding: 8px 12px;
+  margin: 0 12px 10px;
+}
+
 /* Bannière mission en cours (en haut de screen-plan) */
 .mission-banner {
   background: #2A5020;

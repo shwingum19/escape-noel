@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&family=VT323&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=19">
+  <link rel="stylesheet" href="style.css?v=20">
 </head>
 <body>
 
@@ -111,6 +111,9 @@
         <div class="menu-title">🔓 Terminal des Elfes</div>
         <div id="menuTeamDisplay" class="menu-team-display"></div>
       </header>
+      <div id="menuSearchBanner" class="menu-search-banner hidden" role="status">
+        🔎 <strong>Objet à trouver :</strong> <span id="menuSearchText"></span>
+      </div>
       <div id="menuGrid" class="menu-grid" role="list"></div>
     </div>
   </div>
@@ -651,6 +654,6 @@
   <!-- Firebase SDK (Realtime Database) -->
   <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
-  <script src="app.js?v=28"></script>
+  <script src="app.js?v=29"></script>
 </body>
 </html>
