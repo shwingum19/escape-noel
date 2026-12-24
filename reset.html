@@ -137,6 +137,13 @@
       log('  Firebase ✅ progress/' + id + ' effacé');
       await db.ref('carnet/' + id).remove();
       log('  Firebase ✅ carnet/' + id + ' effacé');
+      /* Libère les pièces que cette équipe avait verrouillées */
+      const rooms = (await db.ref('rooms').get()).val() || {};
+      for (const [roomId, lock] of Object.entries(rooms)) {
+        if (String(lock?.lockedBy) !== String(id)) continue;
+        await db.ref('rooms/' + roomId).remove();
+        log('  Firebase 🔓 pièce libérée : ' + roomId);
+      }
     }
 
     async function fbSetupTestKeys(id) {
